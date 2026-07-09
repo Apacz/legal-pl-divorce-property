@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "pl-legal-template-inventory.v1",
+  "packId": "legal-pl-divorce-property",
+  "contentPolicy": "stub_inventory_only_no_full_legal_pleading_text",
+  "allowedTemplateTypes": [
+    "checklist",
+    "client_message",
+    "draft_skeleton",
+    "evidence_log",
+    "intake",
+    "memo",
+    "missing_information_request",
+    "tracker"
+  ],
+  "templates": [
+    {
+      "templateId": "TPL.PL.DIVORCE.INTAKE.001",
+      "title": "Przyjęcie sprawy rodzinnej",
+      "market": "PL",
+      "packId": "legal-pl-divorce-property",
+      "stage": "intake",
+      "templateType": "intake",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.DIVORCE.DOC_REQUEST.001",
+      "title": "Lista dokumentów rodzinnych i majątkowych",
+      "market": "PL",
+      "packId": "legal-pl-divorce-property",
+      "stage": "document_request",
+      "templateType": "missing_information_request",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.DIVORCE.PETITION_SKELETON.001",
+      "title": "Szkic pozwu do weryfikacji",
+      "market": "PL",
+      "packId": "legal-pl-divorce-property",
+      "stage": "draft_skeleton_preparation",
+      "templateType": "draft_skeleton",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "attorney_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only",
+      "blockedOutputs": [
+        "filing_ready_pleading",
+        "final_legal_advice"
+      ]
+    },
+    {
+      "templateId": "TPL.PL.DIVORCE.SECURITY_MOTION_SKELETON.001",
+      "title": "Szkic wniosku zabezpieczającego do weryfikacji",
+      "market": "PL",
+      "packId": "legal-pl-divorce-property",
+      "stage": "draft_skeleton_preparation",
+      "templateType": "draft_skeleton",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "attorney_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only",
+      "blockedOutputs": [
+        "filing_ready_pleading",
+        "final_legal_advice"
+      ]
+    },
+    {
+      "templateId": "TPL.PL.DIVORCE.PARENTING_PLAN_CHECKLIST.001",
+      "title": "Checklista planu opieki nad dziećmi",
+      "market": "PL",
+      "packId": "legal-pl-divorce-property",
+      "stage": "required_document_check",
+      "templateType": "checklist",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.DIVORCE.ASSET_MATRIX.001",
+      "title": "Lista majątku i zobowiązań",
+      "market": "PL",
+      "packId": "legal-pl-divorce-property",
+      "stage": "required_document_check",
+      "templateType": "tracker",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes",
+        "item_status",
+        "evidence_refs"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only"
+    },
+    {
+      "templateId": "TPL.PL.DIVORCE.SETTLEMENT_SKELETON.001",
+      "title": "Szkic propozycji ugodowej do weryfikacji",
+      "market": "PL",
+      "packId": "legal-pl-divorce-property",
+      "stage": "draft_skeleton_preparation",
+      "templateType": "draft_skeleton",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes"
+      ],
+      "reviewLevel": "attorney_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only",
+      "blockedOutputs": [
+        "filing_ready_pleading",
+        "final_legal_advice"
+      ]
+    },
+    {
+      "templateId": "TPL.PL.DIVORCE.PROPERTY_TAX_REVIEW_CHECKLIST.001",
+      "title": "Lista podatkowa przy podziale majątku do sprawdzenia",
+      "market": "PL",
+      "packId": "legal-pl-divorce-property",
+      "stage": "tax_dependency_check_if_applicable",
+      "templateType": "checklist",
+      "variables": [
+        "matter_id",
+        "client_name",
+        "responsible_attorney",
+        "review_notes",
+        "tax_review_flag",
+        "tax_advisor_notes"
+      ],
+      "reviewLevel": "legal_operator_review_required",
+      "sourceRefs": [
+        "official_reference_placeholder",
+        "firm_review_required"
+      ],
+      "contentStatus": "stub_only",
+      "dependencyRefs": [
+        "tax-pl-pcc",
+        "tax-pl-pit-real-estate"
+      ],
+      "blockedOutputs": [
+        "filing_ready_pleading",
+        "final_legal_advice",
+        "final_tax_conclusion"
+      ]
+    }
+  ]
+}

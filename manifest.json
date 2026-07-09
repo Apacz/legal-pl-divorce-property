@@ -1,0 +1,179 @@
+{
+  "packageName": "legal-pl-divorce-property",
+  "displayName": "Rozwód i podział majątku",
+  "version": "0.1.0",
+  "schemaVersion": "dependency-aware-app-pack-manifest.v1",
+  "market": "PL",
+  "category": "legal_matter_pack",
+  "jurisdictionScope": "national_with_local_procedure_review",
+  "setupMode": "managed_pilot_or_controlled_self_service_for_operations_only",
+  "sourceMode": "official_reference_and_firm_review",
+  "storeMirror": true,
+  "sourceOfTruthNotice": "Local/store-mirror example copy for IDE/process agents, installer loading, smoke tests, and solution-page validation; dedicated curated repositories may become publishing sources later.",
+  "installVisibility": "visible_after_jurisdiction_selection",
+  "aiMode": "suggestion_only_with_review",
+  "capabilityHooks": [
+    "Legal",
+    "Document",
+    "Workflow",
+    "Calendar",
+    "Task",
+    "Client",
+    "Tax"
+  ],
+  "workflowStages": [
+    "intake",
+    "conflict_and_engagement_gate",
+    "jurisdiction_and_matter_scope_check",
+    "document_request",
+    "regulatory_source_match",
+    "tax_dependency_check_if_applicable",
+    "required_document_check",
+    "deadline_candidate_review",
+    "draft_skeleton_preparation",
+    "attorney_review",
+    "client_status_update",
+    "archive"
+  ],
+  "blockers": [
+    "RM-PACKS-003.autonomous_legal_advice_blocked",
+    "RM-PACKS-003.autonomous_deadline_finalization_blocked",
+    "RM-PACKS-003.filing_or_service_of_process_blocked",
+    "RM-PACKS-003.trust_account_movement_blocked",
+    "RM-PACKS-003.tax_filing_and_final_tax_conclusions_blocked",
+    "RM-PACKS-003.review_required_for_all_legal_tax_outputs"
+  ],
+  "sharedGuardrailsRef": "RM-PACKS-003",
+  "taxOutputPolicy": {
+    "mode": "review_required_hint_only",
+    "finalTaxConclusionsAllowed": false,
+    "taxFilingAllowed": false,
+    "ruleDefinitionDuplicationAllowed": false
+  },
+  "legalRiskBoundaries": {
+    "legalAdviceBoundary": "Suggestion-only operational checklist support; outputs are not legal advice and require attorney review.",
+    "attorneyReviewRequired": true,
+    "jurisdictionReviewRequired": true,
+    "autonomousDeadlineFinalizationDisabled": true,
+    "filingAndServiceOfProcessDisabled": true,
+    "trustAccountMovementDisabled": true,
+    "taxFilingDisabled": true,
+    "finalLegalOrTaxConclusionsDisabled": true
+  },
+  "taxRuleDefinitions": [],
+  "dependencyPolicy": {
+    "required": "block_install_when_absent",
+    "optional": "graceful_degraded_state_when_absent",
+    "degradedState": {
+      "status": "degraded_optional_tax_context_missing",
+      "allowedOutputs": "non-final checklist and review-required hints only"
+    }
+  },
+  "description": "Obsługa spraw rodzinnych i majątkowych: dane stron, dzieci, majątek, zobowiązania, dowody, lista braków i weryfikacja przez prawnika.",
+  "dependencies": {
+    "required": [],
+    "optional": [
+      {
+        "type": "tax_pack",
+        "gracefulDegradedState": true,
+        "id": "tax-pl-pcc",
+        "when": "property_transfer_co_ownership_or_over_share_review_flagged",
+        "degradedState": "PCC transfer review hint unavailable"
+      },
+      {
+        "type": "tax_pack",
+        "gracefulDegradedState": true,
+        "id": "tax-pl-pit-real-estate",
+        "when": "sale_of_real_estate_flagged",
+        "degradedState": "PIT real-estate sale review hint unavailable"
+      }
+    ],
+    "futureOptional": []
+  },
+  "templateRefs": [
+    "templates/inventory.json"
+  ],
+  "ruleSeedRefs": [],
+  "outputs": {
+    "legal": "candidate_reference_checklist_review_required",
+    "tax": "review_required_hint_only_from_tax_pack_dependencies"
+  },
+  "exports": {
+    "templateInventory": "templates/inventory.json"
+  },
+  "templateInventoryRef": "templates/inventory.json",
+  "id": "legal-pl-divorce-property",
+  "slug": "rozwod-podzial-majatku",
+  "publicName": "Rozwód i podział majątku",
+  "title": "Rozwód i podział majątku",
+  "solutionFamily": "Legal Office PL",
+  "solutionPage": "/solution/legal-office-pl/rozwod-podzial-majatku",
+  "publicContent": {
+    "shortDescription": "Obsługa spraw rodzinnych i majątkowych: dane stron, dzieci, majątek, zobowiązania, dowody, lista braków i weryfikacja przez prawnika.",
+    "caseWorkflow": [
+      {
+        "name": "Przyjęcie danych stron i sprawy",
+        "description": "Kancelaria zbiera dane małżonków, dzieci, preferowany sposób komunikacji, etap sprawy i podstawowe informacje o majątku."
+      },
+      {
+        "name": "Dokumenty rodzinne i majątkowe",
+        "description": "System porządkuje akty stanu cywilnego, dokumenty nieruchomości, umowy, potwierdzenia wpłat, kredyty i inne zobowiązania."
+      },
+      {
+        "name": "Dowody i załączniki",
+        "description": "Materiały dowodowe trafiają do jednej sprawy, z opisem źródła, datą i statusem kompletności."
+      },
+      {
+        "name": "Lista braków i propozycje zadań",
+        "description": "System tworzy zadania dla klienta, aplikanta, sekretariatu lub prawnika, aby uzupełnić brakujące informacje."
+      },
+      {
+        "name": "Weryfikacja przez prawnika",
+        "description": "Prawnik sprawdza kompletność materiału, decyduje o dalszych krokach i zatwierdza treść komunikacji lub dokumentów."
+      }
+    ],
+    "exampleDocuments": [
+      "odpis aktu małżeństwa",
+      "akty urodzenia dzieci",
+      "dokumenty dotyczące nieruchomości",
+      "umowy kredytowe i harmonogramy spłat",
+      "potwierdzenia przelewów i nakładów",
+      "dokumenty dotyczące pojazdów, udziałów lub innych składników majątku",
+      "zestawienie zobowiązań",
+      "korespondencja stron",
+      "dokumenty kosztów utrzymania dzieci, jeśli dotyczy",
+      "pełnomocnictwo"
+    ],
+    "checklists": [
+      "karta sprawy rodzinnej",
+      "lista majątku i zobowiązań",
+      "checklista dokumentów",
+      "lista braków do klienta",
+      "rejestr dowodów",
+      "propozycje terminów do zatwierdzenia",
+      "roboczy plan etapów sprawy",
+      "historia akceptacji dokumentów"
+    ],
+    "verificationPoints": [
+      "potwierdzenie zakresu sprawy",
+      "weryfikacja dokumentów rodzinnych i majątkowych",
+      "sprawdzenie listy majątku i zobowiązań",
+      "zatwierdzenie materiałów dowodowych",
+      "sprawdzenie ewentualnych wątków PCC/PIT przed użyciem"
+    ],
+    "taxNotes": "PCC/PIT mogą pojawić się wyłącznie jako warunkowe listy do sprawdzenia, gdy w sprawie oznaczono przeniesienie własności lub sprzedaż nieruchomości. System nie wylicza podatku, nie składa deklaracji i nie udziela finalnej porady podatkowej.",
+    "safetyRestrictions": [
+      "system nie udziela porad prawnych ani podatkowych",
+      "system nie podejmuje decyzji za kancelarię",
+      "system nie wysyła samodzielnie pism",
+      "system nie potwierdza finalnie terminów bez człowieka",
+      "system nie wylicza finalnych podatków",
+      "system nie składa deklaracji"
+    ]
+  },
+  "storeMetadata": {
+    "slug": "rozwod-podzial-majatku",
+    "publicName": "Rozwód i podział majątku",
+    "solutionPage": "/solution/legal-office-pl/rozwod-podzial-majatku"
+  }
+}
